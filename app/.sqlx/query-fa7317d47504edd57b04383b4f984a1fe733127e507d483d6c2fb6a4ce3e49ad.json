@@ -1,0 +1,47 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT COUNT(*) FROM transactions\n        WHERE ($1::tx_status_enum IS NULL OR status = $1)\n          AND ($2::tx_type_enum   IS NULL OR type   = $2)\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        {
+          "Custom": {
+            "name": "tx_status_enum",
+            "kind": {
+              "Enum": [
+                "pending",
+                "completed",
+                "failed",
+                "cancelled"
+              ]
+            }
+          }
+        },
+        {
+          "Custom": {
+            "name": "tx_type_enum",
+            "kind": {
+              "Enum": [
+                "buy",
+                "sell",
+                "deposit",
+                "withdrawal"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "fa7317d47504edd57b04383b4f984a1fe733127e507d483d6c2fb6a4ce3e49ad"
+}

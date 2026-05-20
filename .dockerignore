@@ -1,0 +1,35 @@
+# ── Secrets ─────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Rust ────────────────────────────────────────
+/app/target/
+/target
+
+# ── frontend ────────────────────────────────────
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# ── Docker volumes ──────────────────────────────
+postgres_data/
+
+# ── Editor ──────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── OS ──────────────────────────────────────────
+.DS_Store
+Thumbs.db

@@ -1,0 +1,92 @@
+/* ── Transaction list (used in overview cards) ───────────────────────── */
+.tx-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.tx-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--border);
+  gap: 1rem;
+}
+.tx-item:last-child {
+  border-bottom: none;
+}
+.tx-item__left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+.tx-item__right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.tx-item__id {
+  font-size: 10px;
+  color: var(--text3);
+}
+.tx-item__desc {
+  font-size: 12px;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 260px;
+}
+.tx-item__amount {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* ── Detail grid (in modals) ─────────────────────────────────────────── */
+.detail-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.detail-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+}
+.detail-row:last-child {
+  border-bottom: none;
+}
+.detail-key {
+  color: var(--text2);
+  white-space: nowrap;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding-top: 0.1rem;
+}
+.detail-val {
+  color: var(--text);
+  word-break: break-all;
+}
+
+/* ── API response pre ────────────────────────────────────────────────── */
+.response-pre {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  font-size: 11px;
+  color: var(--green);
+  overflow-x: auto;
+  max-height: 340px;
+  overflow-y: auto;
+  line-height: 1.7;
+}

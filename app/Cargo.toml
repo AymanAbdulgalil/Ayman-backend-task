@@ -1,0 +1,72 @@
+[package]
+name = "app"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "app"
+path = "src/main.rs"
+
+[dependencies]
+# ── Web framework ────────────────────────────
+axum            = { version = "0.7", features = ["macros"] }
+tower           = { version = "0.4" }
+tower-http      = { version = "0.5", features = ["cors", "trace"] }
+tokio           = { version = "1",   features = ["full"] }
+hyper           = { version = "1" }
+
+# ── Database ─────────────────────────────────
+sqlx = { version = "0.8", features = [
+    "runtime-tokio-rustls",
+    "postgres",
+    "uuid",
+    "chrono",
+    "migrate",
+    "rust_decimal",
+] }
+
+# ── Decimal arithmetic (financial amounts) ───────────────
+rust_decimal = { version = "1", features = ["serde-with-str"] }
+
+# ── Auth ─────────────────────────────────────
+argon2          = { version = "0.5" }
+jsonwebtoken    = { version = "9" }
+
+# ── Serialization ────────────────────────────
+serde           = { version = "1", features = ["derive"] }
+serde_json      = { version = "1" }
+
+# ── Validation ───────────────────────────────
+validator       = { version = "0.18", features = ["derive"] }
+
+# ── Env / config ─────────────────────────────
+dotenvy         = { version = "0.15" }
+
+# ── IDs ──────────────────────────────────────
+uuid            = { version = "1", features = ["v4", "serde"] }
+
+# ── Time ─────────────────────────────────────
+chrono          = { version = "0.4", features = ["serde"] }
+
+# ── Error handling ───────────────────────────
+thiserror       = { version = "1" }
+anyhow          = { version = "1" }
+
+# ── Logging / tracing ────────────────────────
+tracing                   = { version = "0.1" }
+tracing-subscriber        = { version = "0.3", features = ["env-filter", "json"] }
+
+# ── Crypto (SHA-256 for refresh token hashing) ──
+sha2            = { version = "0.10" }
+hex             = { version = "0.4" }
+
+# ── Regex / lazy statics ─────────────────────
+once_cell       = { version = "1" }
+regex           = { version = "1" }
+axum-extra = { version = "0.9", features = ["cookie"] }
+
+[profile.release]
+opt-level     = 3
+lto           = true
+codegen-units = 1
+strip         = true

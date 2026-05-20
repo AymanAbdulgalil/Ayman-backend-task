@@ -1,0 +1,28 @@
+services:
+  postgres:
+    ports:
+      - "5432:5432"
+
+  app:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+      target: builder  
+    environment:
+      RUST_LOG: debug
+      RUST_BACKTRACE: "1"
+      IS_DEV: true
+    volumes:
+      - ./app:/app
+      - cargo_cache:/usr/local/cargo/registry
+      - cargo_target:/app/target
+    entrypoint: []
+    command: ["cargo", "run"]
+
+  nginx:
+    ports:
+      - "8080:80"     
+
+volumes:
+  cargo_cache:
+  cargo_target:

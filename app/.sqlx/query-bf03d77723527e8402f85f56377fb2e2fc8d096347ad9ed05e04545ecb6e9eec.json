@@ -1,0 +1,122 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT\n            id,\n            user_id,\n            type       AS \"tx_type: _\",\n            amount,\n            asset,\n            status     AS \"status: _\",\n            note,\n            created_at,\n            updated_at\n        FROM transactions\n        WHERE user_id = $1\n          AND ($2::tx_status_enum IS NULL OR status = $2)\n          AND ($3::tx_type_enum   IS NULL OR type   = $3)\n        ORDER BY created_at DESC\n        LIMIT  $4\n        OFFSET $5\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "user_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "tx_type: _",
+        "type_info": {
+          "Custom": {
+            "name": "tx_type_enum",
+            "kind": {
+              "Enum": [
+                "buy",
+                "sell",
+                "deposit",
+                "withdrawal"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "amount",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 4,
+        "name": "asset",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "status: _",
+        "type_info": {
+          "Custom": {
+            "name": "tx_status_enum",
+            "kind": {
+              "Enum": [
+                "pending",
+                "completed",
+                "failed",
+                "cancelled"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "note",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 8,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        {
+          "Custom": {
+            "name": "tx_status_enum",
+            "kind": {
+              "Enum": [
+                "pending",
+                "completed",
+                "failed",
+                "cancelled"
+              ]
+            }
+          }
+        },
+        {
+          "Custom": {
+            "name": "tx_type_enum",
+            "kind": {
+              "Enum": [
+                "buy",
+                "sell",
+                "deposit",
+                "withdrawal"
+              ]
+            }
+          }
+        },
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true
+    ]
+  },
+  "hash": "bf03d77723527e8402f85f56377fb2e2fc8d096347ad9ed05e04545ecb6e9eec"
+}

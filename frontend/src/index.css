@@ -1,0 +1,104 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap");
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #080c10;
+  --bg1: #0d1117;
+  --bg2: #141b24;
+  --bg3: #1c2531;
+  --border: #1e2d3d;
+  --border2: #2a3d52;
+  --text: #c9d8e8;
+  --text2: #6e8ba8;
+  --text3: #3d566e;
+  --accent: #00d4ff;
+  --accent2: #0099cc;
+  --green: #00e676;
+  --green2: #00c853;
+  --red: #ff3d57;
+  --red2: #d50032;
+  --yellow: #ffc400;
+  --orange: #ff6b35;
+  --purple: #7c5cfc;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-sans: "Syne", sans-serif;
+  --radius: 4px;
+  --radius2: 8px;
+  --transition: 150ms ease;
+  --glow: 0 0 20px rgba(0, 212, 255, 0.15);
+  --glow-g: 0 0 20px rgba(0, 230, 118, 0.15);
+  --glow-r: 0 0 20px rgba(255, 61, 87, 0.15);
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  height: 100%;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg1);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border2);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text3);
+}
+
+/* Utils */
+.mono {
+  font-family: var(--font-mono);
+}
+.sans {
+  font-family: var(--font-sans);
+}
+
+/* Scanline overlay */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
